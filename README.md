@@ -45,7 +45,7 @@ A full-stack Next.js application built for efficient task management with AI-pow
 - Google Generative AI (Gemini)
 - Fallback logic for offline mode
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 task-app/
@@ -103,7 +103,7 @@ npm install
 ```bash
 # Start PostgreSQL (varies by OS)
 # Create database
-createdb taskmanager
+createdb task
 ```
 
 **Option B: Cloud Database (Recommended for Deployment)**
@@ -116,7 +116,7 @@ Create a `.env` file in the root directory:
 
 ```env
 # Database
-DATABASE_URL="postgresql://user:password@localhost:5432/taskmanager?schema=public"
+DATABASE_URL="postgresql://user:password@localhost:5432/task?schema=public"
 
 # NextAuth
 NEXTAUTH_URL="http://localhost:3000"
@@ -136,13 +136,9 @@ npx prisma generate
 # Run migrations
 npx prisma migrate dev --name init
 
-# Seed database with sample data
-npm run seed
 ```
 
-**Default Users Created:**
-- Admin: `admin@taskmanager.com` / `admin123`
-- User: `user@taskmanager.com` / `user123`
+
 
 ### 5. Run Development Server
 
@@ -150,9 +146,7 @@ npm run seed
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
-
-## 📝 API Endpoints
+## API Endpoints
 
 ### Authentication
 - `POST /api/register` - Register new user
@@ -170,7 +164,7 @@ Open [http://localhost:3000](http://localhost:3000)
 - `POST /api/ai/generate` - Generate task description
 - `POST /api/ai/summarize` - Summarize text
 
-## 🎨 Features Walkthrough
+##  Features Walkthrough
 
 ### Dashboard
 - View task statistics (Total, Todo, In Progress, Done)
@@ -192,29 +186,11 @@ Open [http://localhost:3000](http://localhost:3000)
 2. **Summarize**: Click "AI Summarize" button
    - Condenses long descriptions into 2-3 key sentences
 
-## 🚀 Deployment
+## Deployment
 
-### Vercel (Recommended)
+### Using Neon db and Vercel
 
-1. **Push to GitHub**
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit"
-   git remote add origin your-repo-url
-   git push -u origin main
-   ```
 
-2. **Deploy on Vercel**
-   - Go to [vercel.com](https://vercel.com)
-   - Import your GitHub repository
-   - Configure environment variables (copy from `.env`)
-   - Deploy!
-
-3. **Database**
-   - For production, use [Neon](https://neon.tech) (serverless Postgres)
-   - Update `DATABASE_URL` in Vercel environment variables
-   - Run migrations: `npx prisma migrate deploy`
 
 ### Environment Variables for Production
 
@@ -232,11 +208,10 @@ GOOGLE_AI_API_KEY="..."  # Optional
 # Run migrations on production database
 npx prisma migrate deploy
 
-# (Optional) Seed production database
-npm run seed
+
 ```
 
-## 🔒 Security Features
+## Security Features
 
 - **Password Hashing**: bcryptjs with salt rounds = 12
 - **SQL Injection Prevention**: Prisma ORM parameter binding
@@ -247,7 +222,7 @@ npm run seed
 - **Input Validation**: Zod schema validation
 - **Error Handling**: Try-catch blocks with proper status codes
 
-## 🎯 Scalability Considerations
+## Scalability Considerations
 
 - **Database Indexing**: Automatic indexes on foreign keys (Prisma)
 - **Pagination**: Limit queries to 10 items per page
@@ -256,7 +231,7 @@ npm run seed
 - **CDN**: Vercel Edge Network for static assets
 - **Database Connection Pooling**: Prisma connection pooling
 
-## 📊 Performance Optimization
+##  Performance Optimization
 
 - **React Server Components**: Default in Next.js 16 App Router
 - **Selective Hydration**: Only interactive components are client-side
@@ -268,9 +243,9 @@ npm run seed
 
 **Praveen Kumar S**
 - GitHub: [@praveenkumar2511](https://github.com/praveenkumar2511)
-- LinkedIn: [praveenkumar2511](https://linkedin.com/in/praveenkumar2511)
+- LinkedIn: [praveenkumar2511](https://www.linkedin.com/in/praveen-kumar-senthil-4a843b118)
 
-## 📄 License
+## License
 
 This project is built as an  interview assignment demonstrating full-stack development skills.
 
